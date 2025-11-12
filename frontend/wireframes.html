@@ -3,76 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Integration Wizard Key Screens</title>
+    <title>Integration Wizard - Cakewalk Design System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        * {
             margin: 0;
-            padding: 20px;
-            background: #f8fafc;
-            color: #2d3748;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 32px;
+            background: #f8f9fa;
+            color: #424b5b;
+            line-height: 1.5;
         }
         
+        /* Typography System */
+        .font-space-grotesk {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-dm-sans {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1, .h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a214a;
+            line-height: 1.2;
+        }
+
+        h2, .h2 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #005dfe;
+            line-height: 1.3;
+        }
+
+        h3, .h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #424b5b;
+            line-height: 1.4;
+        }
+
+        .body-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #424b5b;
+        }
+
+        .small-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #5d6b85;
+        }
+
+        /* Container */
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
         }
         
-        h1 {
+        /* Page Title */
+        .page-title {
             text-align: center;
-            color: #2d3748;
-            margin-bottom: 40px;
-            font-size: 2.5rem;
-            font-weight: 700;
+            margin-bottom: 32px;
         }
         
+        /* Wireframe Grid */
         .wireframe-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
+            gap: 24px;
+            margin-bottom: 32px;
         }
         
+        /* Wireframe Card */
         .wireframe {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
         }
         
         .wireframe-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #2d3748;
-            margin-bottom: 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #005dfe;
+            margin-bottom: 16px;
             text-align: center;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaf2ff;
         }
         
+        /* Screen Container */
         .screen {
-            border: 2px solid #cbd5e0;
+            border: 2px solid #e9ecef;
             border-radius: 8px;
-            padding: 20px;
-            background: #fafafa;
+            padding: 24px;
+            background: #f8f9fa;
             min-height: 400px;
             position: relative;
         }
         
+        /* Progress Bar */
         .progress-bar {
-            background: #e2e8f0;
-            height: 6px;
-            border-radius: 3px;
-            margin-bottom: 20px;
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 8px;
+            margin-bottom: 24px;
             overflow: hidden;
         }
         
         .progress-fill {
-            background: #4299e1;
+            background: linear-gradient(90deg, #005dfe 0%, #5791f3 100%);
             height: 100%;
-            border-radius: 3px;
-            transition: width 0.3s ease;
+            border-radius: 8px;
+            transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1);
         }
         
         .step-1 .progress-fill { width: 20%; }
@@ -81,130 +142,266 @@
         .step-4 .progress-fill { width: 80%; }
         .step-5 .progress-fill { width: 100%; }
         
+        /* Header */
         .header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
         
         .step-title {
-            font-size: 1.5rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
             font-weight: 600;
-            color: #2d3748;
+            color: #0a214a;
             margin-bottom: 8px;
         }
         
         .step-subtitle {
-            color: #718096;
-            font-size: 0.9rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #5d6b85;
         }
         
+        /* Upload Area */
         .upload-area {
-            border: 2px dashed #cbd5e0;
+            border: 2px dashed #e9ecef;
             border-radius: 8px;
-            padding: 40px;
+            padding: 32px;
             text-align: center;
-            margin: 20px 0;
-            background: white;
+            margin: 16px 0;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .upload-area:hover {
+            border-color: #005dfe;
+            background: #f4f8ff;
         }
         
         .upload-icon {
-            font-size: 3rem;
-            color: #a0aec0;
-            margin-bottom: 10px;
+            font-size: 48px;
+            color: #5d6b85;
+            margin-bottom: 8px;
+        }
+
+        .upload-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 4px;
         }
         
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 16px 0;
+            color: #5d6b85;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Category Grid */
         .category-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 20px 0;
+            gap: 16px;
+            margin: 16px 0;
         }
         
         .category-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
             text-align: center;
-            background: white;
+            background: #ffffff;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
         }
         
         .category-card:hover {
-            border-color: #4299e1;
-            background: #ebf8ff;
+            border-color: #005dfe;
+            background: #f4f8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 93, 254, 0.1);
+        }
+
+        .category-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .category-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 4px;
+        }
+
+        .category-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #5d6b85;
         }
         
+        /* Form Elements */
         .form-group {
-            margin: 15px 0;
+            margin: 16px 0;
         }
         
         .form-label {
             display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #2d3748;
+            color: #424b5b;
         }
         
         .form-input {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            background: white;
-            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #424b5b;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #005dfe;
+            box-shadow: 0 0 0 3px rgba(0, 93, 254, 0.1);
         }
         
+        /* Info Box */
+        .info-box {
+            background: #eaf2ff;
+            border: 1px solid #cbdeff;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .info-box-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #005dfe;
+            margin-bottom: 8px;
+        }
+
+        .info-box-content {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #424b5b;
+            line-height: 1.6;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #faede3;
+            border: 1px solid #edc38d;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .warning-box-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #bf6432;
+            margin-bottom: 8px;
+        }
+
+        .warning-box-content {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #bf6432;
+        }
+        
+        /* Mapping Row */
         .mapping-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px;
+            padding: 12px;
             margin: 8px 0;
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .mapping-row:hover {
+            border-color: #005dfe;
+            box-shadow: 0 2px 4px rgba(0, 93, 254, 0.05);
+        }
+
+        .mapping-content {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #424b5b;
         }
         
+        /* Confidence Badges */
         .confidence-badge {
-            background: #48bb78;
-            color: white;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.75rem;
+            background: #e3faf3;
+            color: #045d42;
+            border: 1px solid #8deddb;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
             font-weight: 600;
         }
         
-        .confidence-low { background: #ed8936; }
-        .confidence-medium { background: #ecc94b; color: #2d3748; }
-        
-        .button {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
+        .confidence-low { 
+            background: #ffeaea;
+            color: #d44848;
+            border-color: #ffa1a1;
+        }
+
+        .confidence-medium { 
+            background: #faede3;
+            color: #bf6432;
+            border-color: #edc38d;
         }
         
-        .button-primary {
-            background: #4299e1;
-            color: white;
+        /* Status Tests */
+        .test-item {
+            padding: 16px;
+            margin: 8px 0;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
         }
-        
-        .button-primary:hover {
-            background: #3182ce;
-        }
-        
-        .button-secondary {
-            background: #e2e8f0;
-            color: #2d3748;
-        }
-        
-        .button-group {
+
+        .test-header {
             display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .test-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0a214a;
+        }
+
+        .test-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #5d6b85;
         }
         
         .status-indicator {
@@ -215,46 +412,173 @@
             margin-right: 8px;
         }
         
-        .status-success { background: #48bb78; }
-        .status-pending { background: #ecc94b; }
-        .status-error { background: #f56565; }
+        .status-success { background: #15cb94; }
+        .status-pending { background: #bf6432; }
+        .status-error { background: #d44848; }
         
+        /* Dashboard Grid */
         .dashboard-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 20px 0;
+            gap: 16px;
+            margin: 16px 0;
         }
         
         .metric-card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 15px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
             text-align: center;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
         }
         
         .metric-value {
-            font-size: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
             font-weight: 700;
-            color: #2d3748;
+            color: #005dfe;
+            margin-bottom: 4px;
         }
         
         .metric-label {
-            color: #718096;
-            font-size: 0.9rem;
-            margin-top: 5px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: #5d6b85;
+        }
+
+        /* Activity Items */
+        .activity-section {
+            margin: 16px 0;
+        }
+
+        .activity-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #424b5b;
+            margin-bottom: 12px;
+        }
+
+        .activity-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .activity-item:hover {
+            border-color: #005dfe;
+            box-shadow: 0 2px 4px rgba(0, 93, 254, 0.05);
+        }
+
+        .activity-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #424b5b;
+        }
+
+        .activity-time {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #5d6b85;
+        }
+        
+        /* Button System */
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .button-primary {
+            background: #005dfe;
+            color: #ffffff;
+            height: 48px;
+        }
+        
+        .button-primary:hover {
+            background: #0051dc;
+            box-shadow: 0 4px 12px rgba(0, 93, 254, 0.3);
+        }
+        
+        .button-secondary {
+            background: #f8f9fa;
+            color: #424b5b;
+            border: 1px solid #e9ecef;
+            height: 40px;
+        }
+
+        .button-secondary:hover {
+            background: #e9ecef;
+            border-color: #d1d8e0;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .wireframe-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Integration Wizard UI Wireframes</h1>
+        <div class="page-title">
+            <h1>Integration Wizard</h1>
+            <p class="body-text" style="margin-top: 8px;">Build and manage integrations with AI-powered automation</p>
+        </div>
         
         <div class="wireframe-grid">
-            <!-- Step 1: Start -->
+            <!-- Step 1: Getting Started -->
             <div class="wireframe">
-                <div class="wireframe-title">Step 1: Getting Started</div>
+                <h2 class="wireframe-title">Step 1: Getting Started</h2>
                 <div class="screen step-1">
                     <div class="progress-bar">
                         <div class="progress-fill"></div>
@@ -265,47 +589,47 @@
                         <div class="step-subtitle">Choose how you'd like to start</div>
                     </div>
                     
-                    <div class="upload-area">
-                        <div style="font-size: 2rem; margin-bottom: 8px; color: #a0aec0;">[FILE]</div>
-                        <div><strong>Upload Documentation</strong></div>
-                        <div style="font-size: 0.9rem; color: #718096;">PDF, OpenAPI spec, or documentation URL</div>
+                    <div class="upload-area" data-track="action-wizard-upload-area-click">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-title">Upload Documentation</div>
+                        <div class="step-subtitle">PDF, OpenAPI spec, or documentation URL</div>
                     </div>
                     
-                    <div style="text-align: center; margin: 20px 0; color: #a0aec0;">OR</div>
+                    <div class="divider">OR</div>
                     
                     <div class="category-grid">
-                        <div class="category-card">
-                            <div style="font-size: 1.2rem; margin-bottom: 3px; color: #4299e1;">[PAY]</div>
-                            <div><strong>Payroll</strong></div>
-                            <div style="font-size: 0.8rem; color: #718096;">ADP, Gusto, etc.</div>
+                        <div class="category-card" data-track="action-wizard-category-payroll-click">
+                            <div class="category-icon" style="color: #005dfe;">💰</div>
+                            <div class="category-title">Payroll</div>
+                            <div class="category-description">ADP, Gusto, etc.</div>
                         </div>
-                        <div class="category-card">
-                            <div style="font-size: 1.2rem; margin-bottom: 3px; color: #48bb78;">[CRM]</div>
-                            <div><strong>CRM</strong></div>
-                            <div style="font-size: 0.8rem; color: #718096;">Salesforce, HubSpot</div>
+                        <div class="category-card" data-track="action-wizard-category-crm-click">
+                            <div class="category-icon" style="color: #15cb94;">📊</div>
+                            <div class="category-title">CRM</div>
+                            <div class="category-description">Salesforce, HubSpot</div>
                         </div>
-                        <div class="category-card">
-                            <div style="font-size: 1.2rem; margin-bottom: 3px; color: #ed8936;">[PAY]</div>
-                            <div><strong>Payments</strong></div>
-                            <div style="font-size: 0.8rem; color: #718096;">Stripe, PayPal</div>
+                        <div class="category-card" data-track="action-wizard-category-payments-click">
+                            <div class="category-icon" style="color: #bf6432;">💳</div>
+                            <div class="category-title">Payments</div>
+                            <div class="category-description">Stripe, PayPal</div>
                         </div>
-                        <div class="category-card">
-                            <div style="font-size: 1.2rem; margin-bottom: 3px; color: #9f7aea;">[HR]</div>
-                            <div><strong>HRIS</strong></div>
-                            <div style="font-size: 0.8rem; color: #718096;">Workday, BambooHR</div>
+                        <div class="category-card" data-track="action-wizard-category-hris-click">
+                            <div class="category-icon" style="color: #5791f3;">👥</div>
+                            <div class="category-title">HRIS</div>
+                            <div class="category-description">Workday, BambooHR</div>
                         </div>
                     </div>
                     
                     <div class="button-group">
-                        <button class="button button-secondary">Cancel</button>
-                        <button class="button button-primary">Continue</button>
+                        <button class="button button-secondary" data-track="action-wizard-step1-cancel-button-click">Cancel</button>
+                        <button class="button button-primary" data-track="action-wizard-step1-continue-button-click">Continue</button>
                     </div>
                 </div>
             </div>
             
             <!-- Step 2: Configuration -->
             <div class="wireframe">
-                <div class="wireframe-title">Step 2: Configuration</div>
+                <h2 class="wireframe-title">Step 2: Configuration</h2>
                 <div class="screen step-2">
                     <div class="progress-bar">
                         <div class="progress-fill"></div>
@@ -318,12 +642,20 @@
                     
                     <div class="form-group">
                         <label class="form-label">Integration Name</label>
-                        <input class="form-input" type="text" placeholder="e.g., Stripe Production" />
+                        <input 
+                            class="form-input" 
+                            type="text" 
+                            placeholder="e.g., Stripe Production"
+                            data-track="form-config-integration-name-input-blur"
+                        />
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label">Environment</label>
-                        <select class="form-input">
+                        <select 
+                            class="form-input"
+                            data-track="form-config-environment-select-change"
+                        >
                             <option>Sandbox</option>
                             <option>Production</option>
                         </select>
@@ -331,17 +663,27 @@
                     
                     <div class="form-group">
                         <label class="form-label">API Key</label>
-                        <input class="form-input" type="password" placeholder="sk_test_..." />
+                        <input 
+                            class="form-input" 
+                            type="password" 
+                            placeholder="sk_test_..."
+                            data-track="form-config-api-key-input-blur"
+                        />
                     </div>
                     
                     <div class="form-group">
                         <label class="form-label">Webhook Endpoint (Optional)</label>
-                        <input class="form-input" type="url" placeholder="https://your-app.com/webhooks/stripe" />
+                        <input 
+                            class="form-input" 
+                            type="url" 
+                            placeholder="https://your-app.com/webhooks/stripe"
+                            data-track="form-config-webhook-input-blur"
+                        />
                     </div>
                     
-                    <div style="background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 6px; padding: 15px; margin: 20px 0;">
-                        <div style="font-weight: 600; color: #2b6cb0; margin-bottom: 5px;">Auto-detected Settings</div>
-                        <div style="font-size: 0.9rem; color: #2c5282;">
+                    <div class="info-box">
+                        <div class="info-box-title">Auto-detected Settings</div>
+                        <div class="info-box-content">
                             • Authentication: API Key<br/>
                             • Rate Limit: 100 req/sec<br/>
                             • Required Scopes: payments, customers
@@ -349,15 +691,15 @@
                     </div>
                     
                     <div class="button-group">
-                        <button class="button button-secondary">Back</button>
-                        <button class="button button-primary">Test Connection</button>
+                        <button class="button button-secondary" data-track="action-wizard-step2-back-button-click">Back</button>
+                        <button class="button button-primary" data-track="action-wizard-step2-test-connection-button-click">Test Connection</button>
                     </div>
                 </div>
             </div>
             
             <!-- Step 3: Field Mapping -->
             <div class="wireframe">
-                <div class="wireframe-title">Step 3: Field Mapping</div>
+                <h2 class="wireframe-title">Step 3: Field Mapping</h2>
                 <div class="screen step-3">
                     <div class="progress-bar">
                         <div class="progress-fill"></div>
@@ -368,53 +710,53 @@
                         <div class="step-subtitle">AI-suggested mappings based on schema analysis</div>
                     </div>
                     
-                    <div style="margin: 20px 0;">
-                        <div class="mapping-row">
-                            <div>
+                    <div style="margin: 16px 0;">
+                        <div class="mapping-row" data-track="action-wizard-mapping-email-edit-click">
+                            <div class="mapping-content">
                                 <strong>customer.email</strong> → <strong>user_email</strong>
                             </div>
                             <span class="confidence-badge">High</span>
                         </div>
                         
-                        <div class="mapping-row">
-                            <div>
+                        <div class="mapping-row" data-track="action-wizard-mapping-amount-edit-click">
+                            <div class="mapping-content">
                                 <strong>payment.amount</strong> → <strong>transaction_amount</strong>
                             </div>
                             <span class="confidence-badge">High</span>
                         </div>
                         
-                        <div class="mapping-row">
-                            <div>
+                        <div class="mapping-row" data-track="action-wizard-mapping-currency-edit-click">
+                            <div class="mapping-content">
                                 <strong>payment.currency</strong> → <strong>currency_code</strong>
                             </div>
                             <span class="confidence-badge confidence-medium">Medium</span>
                         </div>
                         
-                        <div class="mapping-row">
-                            <div>
+                        <div class="mapping-row" data-track="action-wizard-mapping-metadata-edit-click">
+                            <div class="mapping-content">
                                 <strong>metadata.order_id</strong> → <strong>?</strong>
                             </div>
                             <span class="confidence-badge confidence-low">Manual</span>
                         </div>
                     </div>
                     
-                    <div style="background: #fef5e7; border: 1px solid #f6e05e; border-radius: 6px; padding: 15px; margin: 20px 0;">
-                        <div style="font-weight: 600; color: #b7791f; margin-bottom: 5px;">Review Required</div>
-                        <div style="font-size: 0.9rem; color: #975a16;">
+                    <div class="warning-box">
+                        <div class="warning-box-title">Review Required</div>
+                        <div class="warning-box-content">
                             1 field requires manual mapping
                         </div>
                     </div>
                     
                     <div class="button-group">
-                        <button class="button button-secondary">Back</button>
-                        <button class="button button-primary">Continue</button>
+                        <button class="button button-secondary" data-track="action-wizard-step3-back-button-click">Back</button>
+                        <button class="button button-primary" data-track="action-wizard-step3-continue-button-click">Continue</button>
                     </div>
                 </div>
             </div>
             
             <!-- Step 4: Testing -->
             <div class="wireframe">
-                <div class="wireframe-title">Step 4: Testing & Validation</div>
+                <h2 class="wireframe-title">Step 4: Testing & Validation</h2>
                 <div class="screen step-4">
                     <div class="progress-bar">
                         <div class="progress-fill"></div>
@@ -425,58 +767,58 @@
                         <div class="step-subtitle">Validating connection and data flow</div>
                     </div>
                     
-                    <div style="margin: 20px 0;">
-                        <div style="padding: 15px; margin: 10px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px;">
-                            <div style="display: flex; align-items: center;">
+                    <div style="margin: 16px 0;">
+                        <div class="test-item">
+                            <div class="test-header">
                                 <span class="status-indicator status-success"></span>
-                                <strong>Connection Test</strong>
+                                <span class="test-title">Connection Test</span>
                             </div>
-                            <div style="color: #718096; font-size: 0.9rem; margin-top: 5px;">
+                            <div class="test-description">
                                 Successfully connected to Stripe API
                             </div>
                         </div>
                         
-                        <div style="padding: 15px; margin: 10px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px;">
-                            <div style="display: flex; align-items: center;">
+                        <div class="test-item">
+                            <div class="test-header">
                                 <span class="status-indicator status-success"></span>
-                                <strong>Schema Validation</strong>
+                                <span class="test-title">Schema Validation</span>
                             </div>
-                            <div style="color: #718096; font-size: 0.9rem; margin-top: 5px;">
+                            <div class="test-description">
                                 All mapped fields validated successfully
                             </div>
                         </div>
                         
-                        <div style="padding: 15px; margin: 10px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px;">
-                            <div style="display: flex; align-items: center;">
+                        <div class="test-item">
+                            <div class="test-header">
                                 <span class="status-indicator status-pending"></span>
-                                <strong>Sample Data Test</strong>
+                                <span class="test-title">Sample Data Test</span>
                             </div>
-                            <div style="color: #718096; font-size: 0.9rem; margin-top: 5px;">
+                            <div class="test-description">
                                 Testing with sample payment data...
                             </div>
                         </div>
                         
-                        <div style="padding: 15px; margin: 10px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px;">
-                            <div style="display: flex; align-items: center;">
+                        <div class="test-item">
+                            <div class="test-header">
                                 <span class="status-indicator status-success"></span>
-                                <strong>Rate Limit Check</strong>
+                                <span class="test-title">Rate Limit Check</span>
                             </div>
-                            <div style="color: #718096; font-size: 0.9rem; margin-top: 5px;">
+                            <div class="test-description">
                                 Rate limiting configured properly
                             </div>
                         </div>
                     </div>
                     
                     <div class="button-group">
-                        <button class="button button-secondary">Back</button>
-                        <button class="button button-primary">Deploy Integration</button>
+                        <button class="button button-secondary" data-track="action-wizard-step4-back-button-click">Back</button>
+                        <button class="button button-primary" data-track="action-wizard-step4-deploy-button-click">Deploy Integration</button>
                     </div>
                 </div>
             </div>
             
             <!-- Step 5: Dashboard -->
             <div class="wireframe">
-                <div class="wireframe-title">Step 5: Integration Dashboard</div>
+                <h2 class="wireframe-title">Step 5: Integration Dashboard</h2>
                 <div class="screen step-5">
                     <div class="progress-bar">
                         <div class="progress-fill"></div>
@@ -488,60 +830,104 @@
                     </div>
                     
                     <div class="dashboard-grid">
-                        <div class="metric-card">
+                        <div class="metric-card" data-tracking="dashboard-metric-requests-view">
                             <div class="metric-value">1,247</div>
                             <div class="metric-label">Requests Today</div>
                         </div>
-                        <div class="metric-card">
+                        <div class="metric-card" data-tracking="dashboard-metric-success-rate-view">
                             <div class="metric-value">99.8%</div>
                             <div class="metric-label">Success Rate</div>
                         </div>
-                        <div class="metric-card">
+                        <div class="metric-card" data-tracking="dashboard-metric-response-time-view">
                             <div class="metric-value">127ms</div>
                             <div class="metric-label">Avg Response</div>
                         </div>
-                        <div class="metric-card">
+                        <div class="metric-card" data-tracking="dashboard-metric-errors-view">
                             <div class="metric-value">0</div>
                             <div class="metric-label">Errors</div>
                         </div>
                     </div>
                     
-                    <div style="margin: 20px 0;">
-                        <div style="font-weight: 600; margin-bottom: 10px;">Recent Activity</div>
+                    <div class="activity-section">
+                        <div class="activity-title">Recent Activity</div>
                         
-                        <div style="padding: 10px; margin: 5px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <span>Payment processed: $127.50</span>
-                                <span style="color: #718096;">2 min ago</span>
-                            </div>
+                        <div class="activity-item">
+                            <span class="activity-description">Payment processed: $127.50</span>
+                            <span class="activity-time">2 min ago</span>
                         </div>
                         
-                        <div style="padding: 10px; margin: 5px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <span>Customer created: john@example.com</span>
-                                <span style="color: #718096;">5 min ago</span>
-                            </div>
+                        <div class="activity-item">
+                            <span class="activity-description">Customer created: john@example.com</span>
+                            <span class="activity-time">5 min ago</span>
                         </div>
                         
-                        <div style="padding: 10px; margin: 5px 0; background: white; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <span>Webhook received: payment.succeeded</span>
-                                <span style="color: #718096;">7 min ago</span>
-                            </div>
+                        <div class="activity-item">
+                            <span class="activity-description">Webhook received: payment.succeeded</span>
+                            <span class="activity-time">7 min ago</span>
                         </div>
                     </div>
                     
                     <div class="button-group">
-                        <button class="button button-secondary">View Logs</button>
-                        <button class="button button-primary">Manage Integration</button>
+                        <button class="button button-secondary" data-track="action-dashboard-view-logs-button-click">View Logs</button>
+                        <button class="button button-primary" data-track="action-dashboard-manage-button-click">Manage Integration</button>
                     </div>
                 </div>
             </div>
             
             <!-- Template Selection -->
             <div class="wireframe">
-                <div class="wireframe-title">Template Selection Screen</div>
+                <h2 class="wireframe-title">Template Selection</h2>
                 <div class="screen">
                     <div class="header">
                         <div class="step-title">Choose Template</div>
                         <div class="step-subtitle">Based on your selection: Payments</div>
+                    </div>
+                    
+                    <div style="margin: 16px 0;">
+                        <div class="category-card" data-track="action-wizard-template-stripe-click" style="margin-bottom: 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div style="text-align: left;">
+                                    <div class="category-title">Stripe</div>
+                                    <div class="category-description">Payment processing and subscriptions</div>
+                                </div>
+                                <span class="confidence-badge">Popular</span>
+                            </div>
+                        </div>
+                        
+                        <div class="category-card" data-track="action-wizard-template-paypal-click" style="margin-bottom: 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div style="text-align: left;">
+                                    <div class="category-title">PayPal</div>
+                                    <div class="category-description">Online payment solutions</div>
+                                </div>
+                                <span class="confidence-badge">Popular</span>
+                            </div>
+                        </div>
+                        
+                        <div class="category-card" data-track="action-wizard-template-square-click" style="margin-bottom: 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between;">
+                                <div style="text-align: left;">
+                                    <div class="category-title">Square</div>
+                                    <div class="category-description">Point of sale and payment processing</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">Can't find your provider?</div>
+                        <div class="info-box-content">
+                            You can upload custom documentation or API specifications to create a new integration template.
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-secondary" data-track="action-wizard-template-back-button-click">Back</button>
+                        <button class="button button-primary" data-track="action-wizard-template-select-button-click">Select Template</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
