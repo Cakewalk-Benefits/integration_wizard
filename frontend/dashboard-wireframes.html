@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration Management Dashboard - Wireframes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 32px;
+            background: #f8f9fa;
+            color: #424b5b;
+            line-height: 1.5;
+        }
+        
+        /* Typography System */
+        .font-space-grotesk {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-dm-sans {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1, .h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a214a;
+            line-height: 1.2;
+        }
+
+        h2, .h2 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #005dfe;
+            line-height: 1.3;
+        }
+
+        h3, .h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #424b5b;
+            line-height: 1.4;
+        }
+
+        .body-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #424b5b;
+        }
+
+        .small-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #5d6b85;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        /* Wireframe Grid */
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        /* Wireframe Card */
+        .wireframe {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+        }
+        
+        .wireframe-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #005dfe;
+            margin-bottom: 16px;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaf2ff;
+        }
+        
+        /* Screen Container */
+        .screen {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 24px;
+            background: #f8f9fa;
+            min-height: 400px;
+            position: relative;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .step-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 8px;
+        }
+        
+        .step-subtitle {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #5d6b85;
+        }
+
+        /* Data Table */
+        .data-table {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .data-table-header {
+            background: #eaf2ff;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .data-table-header-cell {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #005dfe;
+        }
+
+        .data-table-row {
+            padding: 12px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .data-table-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-table-cell {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #424b5b;
+        }
+
+        /* Health Badge */
+        .health-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .health-excellent {
+            background: #e3faf3;
+            color: #045d42;
+            border: 1px solid #8deddb;
+        }
+
+        .health-good {
+            background: #eaf2ff;
+            color: #005dfe;
+            border: 1px solid #cbdeff;
+        }
+
+        .health-warning {
+            background: #faede3;
+            color: #bf6432;
+            border: 1px solid #edc38d;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-success {
+            background: #15cb94;
+        }
+
+        .dot-warning {
+            background: #bf6432;
+        }
+
+        .dot-error {
+            background: #d44848;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin: 16px 0;
+        }
+        
+        .form-label {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #424b5b;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #424b5b;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #005dfe;
+            box-shadow: 0 0 0 3px rgba(0, 93, 254, 0.1);
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+            text-align: center;
+        }
+
+        .radio-option:hover {
+            border-color: #005dfe;
+            background: #f4f8ff;
+        }
+
+        .radio-option-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 4px;
+        }
+
+        .radio-option-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #5d6b85;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #eaf2ff;
+            border: 1px solid #cbdeff;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .info-box-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #005dfe;
+            margin-bottom: 8px;
+        }
+
+        .info-box-content {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #424b5b;
+            line-height: 1.6;
+        }
+
+        /* Action Cards */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .action-card {
+            padding: 16px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .action-card:hover {
+            border-color: #005dfe;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 93, 254, 0.1);
+        }
+
+        .action-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .action-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 4px;
+        }
+
+        .action-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #5d6b85;
+        }
+
+        /* Status Section */
+        .status-section {
+            margin: 16px 0;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+        }
+
+        .status-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #424b5b;
+        }
+
+        .status-value {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0a214a;
+        }
+        
+        /* Button System */
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .button-primary {
+            background: #005dfe;
+            color: #ffffff;
+            height: 48px;
+        }
+        
+        .button-primary:hover {
+            background: #0051dc;
+            box-shadow: 0 4px 12px rgba(0, 93, 254, 0.3);
+        }
+        
+        .button-secondary {
+            background: #f8f9fa;
+            color: #424b5b;
+            border: 1px solid #e9ecef;
+            height: 40px;
+        }
+
+        .button-secondary:hover {
+            background: #e9ecef;
+            border-color: #d1d8e0;
+        }
+
+        .button-danger {
+            background: #ffeaea;
+            color: #d44848;
+            border: 1px solid #ffa1a1;
+            height: 40px;
+        }
+
+        .button-danger:hover {
+            background: #ffd4d4;
+            border-color: #ff8888;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .wireframe-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table-header,
+            .data-table-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-title">
+            <h1>Integration Management Dashboard</h1>
+            <p class="body-text" style="margin-top: 8px;">Configure and manage your integration settings</p>
+        </div>
+        
+        <div class="wireframe-grid">
+            <!-- Screen 1: Data Preview & Initial Configuration -->
+            <div class="wireframe">
+                <h2 class="wireframe-title">Data Preview & Initial Setup</h2>
+                <div class="screen">
+                    <div class="header">
+                        <div class="step-title">Integration Created Successfully</div>
+                        <div class="step-subtitle">Stripe Payment Processor</div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">Sample Data Retrieved</div>
+                        <div class="info-box-content">
+                            Showing 5 recent records • 98% complete • Last updated 2 min ago
+                        </div>
+                    </div>
+
+                    <div class="data-table">
+                        <div class="data-table-header">
+                            <div class="data-table-header-cell">Customer Email</div>
+                            <div class="data-table-header-cell">Amount</div>
+                            <div class="data-table-header-cell">Status</div>
+                        </div>
+                        <div class="data-table-row">
+                            <div class="data-table-cell">john@example.com</div>
+                            <div class="data-table-cell">$127.50</div>
+                            <div class="data-table-cell">✓ Paid</div>
+                        </div>
+                        <div class="data-table-row">
+                            <div class="data-table-cell">sarah@company.com</div>
+                            <div class="data-table-cell">$89.00</div>
+                            <div class="data-table-cell">✓ Paid</div>
+                        </div>
+                        <div class="data-table-row">
+                            <div class="data-table-cell">mike@startup.io</div>
+                            <div class="data-table-cell">$250.00</div>
+                            <div class="data-table-cell">⏱ Pending</div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-secondary">View All Data</button>
+                        <button class="button button-primary">Configure Sync</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Screen 2: Sync Configuration -->
+            <div class="wireframe">
+                <h2 class="wireframe-title">Sync Configuration</h2>
+                <div class="screen">
+                    <div class="header">
+                        <div class="step-title">Configure Sync Settings</div>
+                        <div class="step-subtitle">Choose how data should be synchronized</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Sync Method</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <div class="radio-option-title">Full Sync</div>
+                                <div class="radio-option-description">All data</div>
+                            </div>
+                            <div class="radio-option">
+                                <div class="radio-option-title">Incremental</div>
+                                <div class="radio-option-description">Changes only</div>
+                            </div>
+                            <div class="radio-option">
+                                <div class="radio-option-title">Selective</div>
+                                <div class="radio-option-description">Specific fields</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Sync Direction</label>
+                        <select class="form-input">
+                            <option>One-way (Inbound)</option>
+                            <option>One-way (Outbound)</option>
+                            <option>Two-way (Bidirectional)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Schedule</label>
+                        <select class="form-input">
+                            <option>Real-time (Webhooks)</option>
+                            <option>Every 15 minutes</option>
+                            <option>Hourly</option>
+                            <option>Daily at midnight</option>
+                            <option>Manual only</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-secondary">Back</button>
+                        <button class="button button-primary">Save Configuration</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Screen 3: Integration Management Dashboard -->
+            <div class="wireframe">
+                <h2 class="wireframe-title">Integration Dashboard</h2>
+                <div class="screen">
+                    <div class="header">
+                        <div class="step-title">Stripe Payment Processor</div>
+                        <div class="step-subtitle">
+                            <span class="health-badge health-excellent">
+                                <span class="status-dot dot-success"></span>
+                                Healthy (98)
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-section">
+                        <div class="status-item">
+                            <span class="status-label">Current Status</span>
+                            <span class="status-value" style="color: #15cb94;">● Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Last Sync</span>
+                            <span class="status-value">2 minutes ago</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Sync Method</span>
+                            <span class="status-value">Incremental • Inbound</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Schedule</span>
+                            <span class="status-value">Every 15 minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="action-grid">
+                        <div class="action-card">
+                            <div class="action-icon">▶️</div>
+                            <div class="action-title">Sync Now</div>
+                            <div class="action-description">Manual trigger</div>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">⏸️</div>
+                            <div class="action-title">Pause</div>
+                            <div class="action-description">Temporarily disable</div>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">⚙️</div>
+                            <div class="action-title">Edit Config</div>
+                            <div class="action-description">Modify settings</div>
+                        </div>
+                        <div class="action-card">
+                            <div class="action-icon">📋</div>
+                            <div class="action-title">Duplicate</div>
+                            <div class="action-description">Clone integration</div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-danger">Delete Integration</button>
+                        <button class="button button-secondary">View Logs</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 4: Field Selection -->
+            <div class="wireframe">
+                <h2 class="wireframe-title">Field Selection</h2>
+                <div class="screen">
+                    <div class="header">
+                        <div class="step-title">Select Fields to Sync</div>
+                        <div class="step-subtitle">Choose which data fields to include</div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="info-box-title">15 of 23 fields selected</div>
+                        <div class="info-box-content">
+                            Estimated data volume: ~2.5 MB per sync
+                        </div>
+                    </div>
+
+                    <div style="margin: 16px 0;">
+                        <div class="status-item">
+                            <span class="status-label">
+                                <input type="checkbox" checked style="margin-right: 8px;">
+                                customer.email
+                            </span>
+                            <span class="status-value small-text">String</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">
+                                <input type="checkbox" checked style="margin-right: 8px;">
+                                payment.amount
+                            </span>
+                            <span class="status-value small-text">Number</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">
+                                <input type="checkbox" checked style="margin-right: 8px;">
+                                payment.currency
+                            </span>
+                            <span class="status-value small-text">String</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">
+                                <input type="checkbox" style="margin-right: 8px;">
+                                metadata.order_id
+                            </span>
+                            <span class="status-value small-text">String</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">
+                                <input type="checkbox" checked style="margin-right: 8px;">
+                                created_at
+                            </span>
+                            <span class="status-value small-text">DateTime</span>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-secondary">Select All</button>
+                        <button class="button button-primary">Apply Selection</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 5: Duplicate Integration -->
+            <div class="wireframe">
+                <h2 class="wireframe-title">Duplicate Integration</h2>
+                <div class="screen">
+                    <div class="header">
+                        <div class="step-title">Clone Integration</div>
+                        <div class="step-subtitle">Create a copy with new credentials</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">New Integration Name</label>
+                        <input 
+                            class="form-input" 
+                            type="text" 
+                            placeholder="e.g., Stripe Staging"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Clone Options</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <div class="radio-option-title">Full Copy</div>
+                                <div class="radio-option-description">All settings</div>
+                            </div>
+                            <div class="radio-option">
+                                <div class="radio-option-title">Config Only</div>
+                                <div class="radio-option-description">New credentials</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">What will be copied?</div>
+                        <div class="info-box-content">
+                            • Sync method and schedule<br/>
+                            • Field selections and mappings<br/>
+                            • Conflict resolution settings<br/>
+                            ✗ Credentials (requires new input)
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-secondary">Cancel</button>
+                        <button class="button button-primary">Create Duplicate</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 6: Sync History & Logs -->
+            <div class="wireframe">
+                <h2 class="wireframe-title">Sync History & Logs</h2>
+                <div class="screen">
+                    <div class="header">
+                        <div class="step-title">Recent Sync Activity</div>
+                        <div class="step-subtitle">Last 7 days</div>
+                    </div>
+                    
+                    <div style="margin: 16px 0;">
+                        <div class="status-item">
+                            <div>
+                                <div class="status-label">
+                                    <span class="status-dot dot-success" style="display: inline-block; margin-right: 8px;"></span>
+                                    Successful sync
+                                </div>
+                                <div class="small-text">127 records updated</div>
+                            </div>
+                            <div class="small-text">2 min ago</div>
+                        </div>
+                        
+                        <div class="status-item">
+                            <div>
+                                <div class="status-label">
+                                    <span class="status-dot dot-success" style="display: inline-block; margin-right: 8px;"></span>
+                                    Successful sync
+                                </div>
+                                <div class="small-text">89 records updated</div>
+                            </div>
+                            <div class="small-text">17 min ago</div>
+                        </div>
+                        
+                        <div class="status-item">
+                            <div>
+                                <div class="status-label">
+                                    <span class="status-dot dot-warning" style="display: inline-block; margin-right: 8px;"></span>
+                                    Partial sync
+                                </div>
+                                <div class="small-text">3 records skipped</div>
+                            </div>
+                            <div class="small-text">32 min ago</div>
+                        </div>
+
+                        <div class="status-item">
+                            <div>
+                                <div class="status-label">
+                                    <span class="status-dot dot-success" style="display: inline-block; margin-right: 8px;"></span>
+                                    Successful sync
+                                </div>
+                                <div class="small-text">156 records updated</div>
+                            </div>
+                            <div class="small-text">47 min ago</div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">Success Rate: 99.2%</div>
+                        <div class="info-box-content">
+                            847 successful syncs • 7 partial • 0 failed
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-secondary">Export Logs</button>
+                        <button class="button button-primary">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
