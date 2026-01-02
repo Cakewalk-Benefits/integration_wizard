@@ -463,6 +463,330 @@
             gap: 16px;
         }
 
+        /* Integration Gallery Styles */
+        .gallery-header {
+            margin-bottom: 32px;
+        }
+
+        .gallery-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a214a;
+            margin-bottom: 8px;
+        }
+
+        .gallery-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #0a214a;
+        }
+
+        /* Category Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .filter-button {
+            padding: 8px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            background: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0a214a;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .filter-button:hover {
+            border-color: #005dfe;
+            background: #f4f8ff;
+        }
+
+        .filter-button.active {
+            background: #005dfe;
+            color: #ffffff;
+            border-color: #005dfe;
+        }
+
+        /* Integration Cards Grid */
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .integration-card {
+            background: #ffffff;
+            border: 1px solid #cbdeff;
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .integration-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 93, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .integration-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .integration-icon-container {
+            width: 64px;
+            height: 64px;
+            background: #ffffff;
+            border: 1px solid #cbdeff;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .integration-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .integration-title-section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .integration-name {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 8px;
+        }
+
+        .integration-description {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #0a214a;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .integration-divider {
+            height: 1px;
+            background: #e9ecef;
+            margin: 0;
+        }
+
+        .features-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .features-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0a214a;
+            margin-bottom: 8px;
+        }
+
+        .features-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .feature-tag {
+            background: #eaf2ff;
+            color: #0a214a;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .last-sync {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #0a214a;
+        }
+
+        .sync-icon {
+            width: 16px;
+            height: 16px;
+            color: #15cb94;
+        }
+
+        .integration-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .toggle-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0a214a;
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: #e9ecef;
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .toggle-switch.active {
+            background: #15cb94;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+
+        .disconnect-link {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #d44848;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .disconnect-link:hover {
+            color: #b83737;
+        }
+
+        .button-tertiary {
+            background: #ffffff;
+            color: #0a214a;
+            border: 1px solid #e9ecef;
+            height: 40px;
+            padding: 8px 16px;
+        }
+
+        .button-tertiary:hover {
+            border-color: #005dfe;
+            background: #f4f8ff;
+        }
+
+        .button-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.connected {
+            background: #e3faf3;
+            color: #045d42;
+            border: 1px solid #8deddb;
+        }
+
+        .status-badge.pending {
+            background: #faede3;
+            color: #bf6432;
+            border: 1px solid #edc38d;
+        }
+
+        .status-badge.disconnected {
+            background: #f8f9fa;
+            color: #5d6b85;
+            border: 1px solid #e9ecef;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #cbdeff;
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .info-card-icon {
+            width: 24px;
+            height: 24px;
+            color: #005dfe;
+            flex-shrink: 0;
+        }
+
+        .info-card-content {
+            flex: 1;
+        }
+
+        .info-card-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0a214a;
+            margin-bottom: 8px;
+        }
+
+        .info-card-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: #0a214a;
+            line-height: 1.6;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             body {
@@ -480,6 +804,16 @@
             .data-table-header,
             .data-table-row {
                 grid-template-columns: 1fr;
+            }
+
+            .integration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .integration-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
@@ -830,6 +1164,188 @@
                     <div class="button-group">
                         <button class="button button-secondary">Export Logs</button>
                         <button class="button button-primary">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integration Gallery - Main Dashboard View -->
+            <div class="wireframe" style="grid-column: 1 / -1;">
+                <h2 class="wireframe-title">Integration Gallery - Main Dashboard View</h2>
+                <div class="screen" style="min-height: 600px; background: #f4f8ff;">
+                    <div class="gallery-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px;">
+                        <div>
+                            <h1 class="gallery-title">Integrations</h1>
+                            <p class="gallery-description">Connect and manage your integrations to streamline your workflow</p>
+                        </div>
+                        <button class="button button-primary" data-track="action-gallery-add-integration-button-click" style="margin-top: 0;">
+                            + Add New Integration
+                        </button>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="filter-buttons">
+                        <button class="filter-button active" data-track="integration-filter-all">All</button>
+                        <button class="filter-button" data-track="integration-filter-crm">CRM</button>
+                        <button class="filter-button" data-track="integration-filter-marketing">Marketing</button>
+                        <button class="filter-button" data-track="integration-filter-analytics">Analytics</button>
+                        <button class="filter-button" data-track="integration-filter-communication">Communication</button>
+                    </div>
+
+                    <!-- Integration Cards Grid -->
+                    <div class="integration-grid">
+                        <!-- HubSpot Card (Connected) -->
+                        <div class="integration-card" data-tracking="integration-hubspot-card-view">
+                            <div class="integration-header">
+                                <div class="integration-icon-container">
+                                    <div style="width: 100%; height: 100%; background: #ff7a59; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">HS</div>
+                                </div>
+                                <div class="integration-title-section">
+                                    <div class="integration-name">HubSpot</div>
+                                    <span class="status-badge connected">Connected</span>
+                                </div>
+                            </div>
+                            <p class="integration-description">Sync contacts, deals, and companies with HubSpot CRM</p>
+                            <hr class="integration-divider" />
+                            <div class="features-section">
+                                <div class="features-label">Enabled Features:</div>
+                                <div class="features-tags">
+                                    <span class="feature-tag">Contact sync</span>
+                                    <span class="feature-tag">Deal tracking</span>
+                                    <span class="feature-tag">Company data</span>
+                                    <span class="feature-tag">Activity logging</span>
+                                </div>
+                            </div>
+                            <hr class="integration-divider" />
+                            <div class="last-sync">
+                                <span class="sync-icon">✓</span>
+                                <span>Last synced 2 minutes ago</span>
+                            </div>
+                            <hr class="integration-divider" />
+                            <div class="integration-actions">
+                                <div class="toggle-section">
+                                    <div class="toggle-switch active" data-track="integration-hubspot-toggle"></div>
+                                    <span class="toggle-label">Active</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Salesforce Card (Disconnected) -->
+                        <div class="integration-card" data-tracking="integration-salesforce-card-view">
+                            <div class="integration-header">
+                                <div class="integration-icon-container">
+                                    <div style="width: 100%; height: 100%; background: #00a1e0; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">SF</div>
+                                </div>
+                                <div class="integration-title-section">
+                                    <div class="integration-name">Salesforce</div>
+                                    <span class="status-badge disconnected">Not Connected</span>
+                                </div>
+                            </div>
+                            <p class="integration-description">Integrate with Salesforce to manage leads and opportunities</p>
+                            <hr class="integration-divider" />
+                            <div class="integration-actions">
+                                <button class="button button-tertiary" data-track="integration-salesforce-connect">
+                                    <span style="display: inline-block; width: 16px; height: 16px; margin-right: 8px;">🔌</span>
+                                    Connect
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pipedrive Card (Disconnected) -->
+                        <div class="integration-card" data-tracking="integration-pipedrive-card-view">
+                            <div class="integration-header">
+                                <div class="integration-icon-container">
+                                    <div style="width: 100%; height: 100%; background: #1a73e8; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">PD</div>
+                                </div>
+                                <div class="integration-title-section">
+                                    <div class="integration-name">Pipedrive</div>
+                                    <span class="status-badge disconnected">Not Connected</span>
+                                </div>
+                            </div>
+                            <p class="integration-description">Connect your Pipedrive pipeline for seamless deal management</p>
+                            <hr class="integration-divider" />
+                            <div class="integration-actions">
+                                <button class="button button-tertiary" data-track="integration-pipedrive-connect">
+                                    <span style="display: inline-block; width: 16px; height: 16px; margin-right: 8px;">🔌</span>
+                                    Connect
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Zoho Card (Pending) -->
+                        <div class="integration-card" data-tracking="integration-zoho-card-view">
+                            <div class="integration-header">
+                                <div class="integration-icon-container">
+                                    <div style="width: 100%; height: 100%; background: #e6382a; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">ZH</div>
+                                </div>
+                                <div class="integration-title-section">
+                                    <div class="integration-name">Zoho CRM</div>
+                                    <span class="status-badge pending">Pending</span>
+                                </div>
+                            </div>
+                            <p class="integration-description">Sync your Zoho CRM data for comprehensive client management</p>
+                            <hr class="integration-divider" />
+                            <div class="integration-actions">
+                                <div class="toggle-section">
+                                    <div class="toggle-switch" data-track="integration-zoho-toggle"></div>
+                                    <span class="toggle-label">Paused</span>
+                                </div>
+                                <a href="#" class="disconnect-link" data-track="integration-zoho-disconnect">Disconnect</a>
+                            </div>
+                        </div>
+
+                        <!-- Mailchimp Card (Disconnected) -->
+                        <div class="integration-card" data-tracking="integration-mailchimp-card-view">
+                            <div class="integration-header">
+                                <div class="integration-icon-container">
+                                    <div style="width: 100%; height: 100%; background: #ffe01b; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: 600; font-size: 12px;">MC</div>
+                                </div>
+                                <div class="integration-title-section">
+                                    <div class="integration-name">Mailchimp</div>
+                                    <span class="status-badge disconnected">Not Connected</span>
+                                </div>
+                            </div>
+                            <p class="integration-description">Connect Mailchimp to sync email marketing campaigns and subscriber data</p>
+                            <hr class="integration-divider" />
+                            <div class="integration-actions">
+                                <button class="button button-tertiary" data-track="integration-mailchimp-connect">
+                                    <span style="display: inline-block; width: 16px; height: 16px; margin-right: 8px;">🔌</span>
+                                    Connect
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slack Card (Disconnected) -->
+                        <div class="integration-card" data-tracking="integration-slack-card-view">
+                            <div class="integration-header">
+                                <div class="integration-icon-container">
+                                    <div style="width: 100%; height: 100%; background: #4a154b; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">SL</div>
+                                </div>
+                                <div class="integration-title-section">
+                                    <div class="integration-name">Slack</div>
+                                    <span class="status-badge disconnected">Not Connected</span>
+                                </div>
+                            </div>
+                            <p class="integration-description">Get real-time notifications and updates in your Slack workspace</p>
+                            <hr class="integration-divider" />
+                            <div class="integration-actions">
+                                <button class="button button-tertiary" data-track="integration-slack-connect">
+                                    <span style="display: inline-block; width: 16px; height: 16px; margin-right: 8px;">🔌</span>
+                                    Connect
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="info-card">
+                        <div class="info-card-icon">ℹ️</div>
+                        <div class="info-card-content">
+                            <div class="info-card-title">About Integrations</div>
+                            <div class="info-card-text">
+                                Integrations allow you to connect your favorite tools and services to streamline your workflow. 
+                                Once connected, you can sync data, automate tasks, and get real-time updates across all your platforms.
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
